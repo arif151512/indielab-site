@@ -387,6 +387,7 @@ def head(title, desc, path, extra="", ogimg=None):
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#FAF6F0">
+<meta name="p:domain_verify" content="a7d8aea566a7a391274ad6a394e5ff80"/>
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
