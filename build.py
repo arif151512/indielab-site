@@ -586,9 +586,10 @@ CUSTOM_SECTIONS = {
 # Utility charts (2026-12-11): the full charts behind the utility reel/pin lane,
 # added INTO the existing posts those posts point to. Numbers are copied exactly
 # from UTILITY_LANE.md and its cited sources; no new posts, slugs or titles.
-# The two candle-warmer wax-melt charts from that lane are deliberately NOT here:
+# The lane's original candle-warmer wax-melt charts are deliberately NOT here:
 # the lamp we list is for jar candles only (see PRODUCTS["lamp"]["limits"]), so
-# wax-cube timing on its posts would mislead buyers.
+# wax-cube timing on its posts would mislead buyers. The lamp tables below use
+# the lane's corrected jar-candle guidance only (2026-12-11, [LAMP] sources).
 def _chart(title, intro, headers, rows, note=""):
     th = "".join(f"<th>{h}</th>" for h in headers)
     trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
@@ -707,6 +708,36 @@ UTILITY_SECTIONS = {
         [("Soft and understated", "About 50–75"), ("Classic Christmas glow", "About 100"),
          ("Rich and luminous", "About 150–200"), ("Before you hang", "Test every strand first")],
         "Source: retailer intensity guidance (checked December 2026). Guidance, not a safety rule."),
+    "how-to-use-a-candle-warmer-lamp": _chart(
+        "Candle warmer lamp setup: height, sessions and bulb",
+        "The one adjustment that matters most: keep the bulb <strong>about 2–4 inches above the wax surface</strong>. Too far and the top layer barely melts; the rest is short sessions and the right bulb. This is jar-candle guidance — <strong>your lamp's own manual wins</strong>.",
+        ("Step", "Guidance"),
+        [("Bulb height", "About 2–4 inches above the wax surface"),
+         ("Melt pool", "Top layer melts from above, scent builds as it liquefies"),
+         ("Session", "1–2 hours is usually enough to scent a room"),
+         ("Maximum", "Never more than 4 hours at a time"),
+         ("Bulb type", "Halogen/incandescent warming bulb — an LED will not melt wax")],
+        'Switch it off when you leave or go to bed, like any appliance; the jar and bulb get hot, so keep it away from kids and pets. Source: <a href="https://treyfarley.com/blogs/news/candle-warmer-lamp-guide">Trey Farley candle warmer lamp guide</a> (checked December 2026). Maker/retailer guidance, not a safety certification.'),
+    "how-to-make-jar-candles-last-longer": _chart(
+        "Why the wax stays but the scent fades first",
+        "Under a warmer lamp a jar candle lasts longer because the wax is melted, not burned away — but there is <strong>no universal hour count</strong> for a jar under a lamp, and anyone printing one is guessing. Here is the honest version.",
+        ("Question", "Guidance"),
+        [("Why jars last longer", "Wax is melted, not burned away"),
+         ("What runs out first", "Fragrance oils evaporate before the wax"),
+         ("Timer habit", "Short sessions (1–2 h, max 4 h) beat all day"),
+         ("Scent gone but wax left", "Normal — the top layer loses scent first"),
+         ("Remember", "Jar candles only, no pillars or open melt dishes")],
+        'Sources: <a href="https://treyfarley.com/blogs/news/candle-warmer-lamp-guide">Trey Farley candle warmer lamp guide</a> and <a href="https://mburcandle.co/blogs/mbur-blog/do-candle-warmers-use-up-candles-faster-or-slower-the-surprising-truth">MBur Candle Co. on warmer scent life</a> (checked December 2026). Guidance, not a guarantee — jars and fragrances vary.'),
+    "candle-warmer-lamp-with-timer-why-it-matters": _chart(
+        "How long to run it: the session lengths to set",
+        "A timer earns its keep because the right session is shorter than most people guess: <strong>1–2 hours is usually enough to scent a room, and never more than 4 hours at a time</strong>. Running a jar all day mostly spends its fragrance faster — the wax stays, the scent fades first.",
+        ("Habit", "Guidance"),
+        [("A normal session", "1–2 hours is usually enough to scent a room"),
+         ("The ceiling", "Never more than 4 hours at a time"),
+         ("All day instead", "Short sessions (1–2 h, max 4 h) beat all day"),
+         ("Leaving or bedtime", "Switch off when you leave or go to bed, like any appliance"),
+         ("Bulb height still matters", "About 2–4 inches above the wax surface")],
+        'The jar and bulb get hot in use, so keep the lamp away from kids and pets, and use jar candles only — no pillars or open melt dishes. Sources: <a href="https://treyfarley.com/blogs/news/candle-warmer-lamp-guide">Trey Farley candle warmer lamp guide</a> and <a href="https://mburcandle.co/blogs/mbur-blog/do-candle-warmers-use-up-candles-faster-or-slower-the-surprising-truth">MBur Candle Co. on warmer scent life and timers</a> (checked December 2026). Your lamp manual wins.'),
 }
 for _slug, _html in UTILITY_SECTIONS.items():
     CUSTOM_SECTIONS[_slug] = CUSTOM_SECTIONS.get(_slug, "") + _html
