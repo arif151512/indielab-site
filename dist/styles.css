@@ -84,6 +84,12 @@ footer.site a{color:var(--ink)}
 table.admin{width:100%;border-collapse:collapse;font-size:14.5px}
 table.admin th,table.admin td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
 table.admin th{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table.temps{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;background:var(--card)}
+table.temps th,table.temps td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.temps th{background:var(--ink);color:var(--paper)}
+table.temps tr:nth-child(even) td{background:var(--soft)}
+.source-note{font-size:13.5px;color:var(--muted)}
 .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
 .stat .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .stat .num{font-family:Fraunces,Georgia,serif;font-size:32px}

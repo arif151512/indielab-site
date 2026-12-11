@@ -334,6 +334,12 @@ footer.site a{color:var(--ink)}
 table.admin{width:100%;border-collapse:collapse;font-size:14.5px}
 table.admin th,table.admin td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
 table.admin th{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table.temps{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;background:var(--card)}
+table.temps th,table.temps td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.temps th{background:var(--ink);color:var(--paper)}
+table.temps tr:nth-child(even) td{background:var(--soft)}
+.source-note{font-size:13.5px;color:var(--muted)}
 .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
 .stat .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .stat .num{font-family:Fraunces,Georgia,serif;font-size:32px}
@@ -479,34 +485,50 @@ SECTION_TITLES = {
 # the standard sections. Added 2026-11-23 for the viral-playbook content posts.
 CUSTOM_SECTIONS = {
     "meat-temperature-chart-safe-temps-for-beef-chicken-pork-and-more": """
-<h2>The meat temperature chart</h2>
-<p>Every temperature below is the internal temperature at the thickest part of the meat, measured with an instant-read probe away from bone. Rest meat after cooking — the temperature coasts up another 3–5°F (2–3°C) while it rests, and the juices settle back in.</p>
-<style>
-table.temps{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
-table.temps th,table.temps td{border:1px solid #d8d2c4;padding:8px 10px;text-align:left}
-table.temps th{background:#20241F;color:#FAF6F0}
-table.temps tr:nth-child(even) td{background:#f3eee3}
-</style>
-<table class="temps">
-<tr><th>Meat</th><th>Target temperature</th><th>Notes</th></tr>
-<tr><td>Chicken &amp; turkey — pieces, whole, ground</td><td><strong>165°F / 74°C</strong></td><td>The one non-negotiable. Probe the thickest part of the thigh.</td></tr>
-<tr><td>Ground beef &amp; ground pork</td><td><strong>160°F / 71°C</strong></td><td>Burgers and meatballs — no pink centre.</td></tr>
-<tr><td>Beef &amp; lamb steaks and roasts</td><td><strong>145°F / 63°C</strong> minimum</td><td>USDA safe minimum, plus a 3-minute rest. Doneness guide below.</td></tr>
-<tr><td>Pork chops &amp; roasts</td><td><strong>145°F / 63°C</strong></td><td>Plus a 3-minute rest. A blush of pink at 145°F is safe.</td></tr>
-<tr><td>Fish &amp; shellfish</td><td><strong>145°F / 63°C</strong></td><td>Or until the flesh is opaque and flakes easily.</td></tr>
-<tr><td>Fresh ham</td><td><strong>145°F / 63°C</strong></td><td>Plus a 3-minute rest. Pre-cooked ham: reheat to 140°F / 60°C.</td></tr>
-<tr><td>Leftovers &amp; reheating</td><td><strong>165°F / 74°C</strong></td><td>All the way through, every time.</td></tr>
-</table>
+<h2>The meat temperature chart: USDA safe minimums</h2>
+<p>These are <strong>food-safety minimums</strong>, not taste preferences. Measure the internal temperature at the thickest part of the meat with an instant-read probe, away from bone. Where a rest time is listed, let the meat rest for at least that long after it comes off the heat before carving or eating.</p>
+<div class="table-wrap"><table class="temps">
+<tr><th>Food</th><th>Safe minimum internal temperature</th><th>Notes</th></tr>
+<tr><td>Chicken, turkey and other poultry — whole, pieces, ground, and stuffing inside poultry</td><td><strong>165°F / 74°C</strong></td><td>Probe the thickest part, away from bone.</td></tr>
+<tr><td>Ground beef, pork, veal and lamb, including sausage</td><td><strong>160°F / 71°C</strong></td><td>Burgers and meatballs included. Colour is not a reliable test.</td></tr>
+<tr><td>Beef, veal and lamb steaks, chops and roasts</td><td><strong>145°F / 63°C</strong></td><td>Plus a rest of at least 3 minutes.</td></tr>
+<tr><td>Pork steaks, chops and roasts</td><td><strong>145°F / 63°C</strong></td><td>Plus a rest of at least 3 minutes.</td></tr>
+<tr><td>Raw ham</td><td><strong>145°F / 63°C</strong></td><td>Plus a rest of at least 3 minutes.</td></tr>
+<tr><td>Precooked ham, reheated</td><td><strong>165°F / 74°C</strong></td><td>Cooked hams packaged in USDA-inspected plants may be reheated to 140°F / 60°C.</td></tr>
+<tr><td>Fish</td><td><strong>145°F / 63°C</strong></td><td>Or until the flesh is no longer translucent and separates easily with a fork.</td></tr>
+<tr><td>Shrimp, lobster, crab and scallops</td><td><strong>No single temperature listed</strong></td><td>Cook until the flesh is pearly or white, and opaque. Clams, oysters and mussels: until the shells open during cooking.</td></tr>
+<tr><td>Egg dishes, such as frittata and quiche</td><td><strong>160°F / 71°C</strong></td><td>Casseroles containing meat or poultry go to 165°F / 74°C.</td></tr>
+<tr><td>Leftovers and casseroles</td><td><strong>165°F / 74°C</strong></td><td>All the way through, every time.</td></tr>
+</table></div>
+<p class="source-note">Source: U.S. Department of Agriculture / FoodSafety.gov, <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-cooking-temperature">Safe Minimum Internal Temperature Chart for Cooking</a> (page updated 21 November 2024; checked December 2026).</p>
 <h2>Steak doneness, by temperature</h2>
-<table class="temps">
-<tr><th>Doneness</th><th>Pull at</th><th>What it looks like</th></tr>
-<tr><td>Rare</td><td>120–125°F / 49–52°C</td><td>Cool red centre</td></tr>
-<tr><td>Medium rare</td><td>130–135°F / 54–57°C</td><td>Warm red centre — the steakhouse standard</td></tr>
-<tr><td>Medium</td><td>140–145°F / 60–63°C</td><td>Warm pink centre</td></tr>
-<tr><td>Medium well</td><td>150–155°F / 66–68°C</td><td>Slightly pink centre</td></tr>
-<tr><td>Well done</td><td>160°F / 71°C and up</td><td>Little to no pink</td></tr>
-</table>
-<p>Pull steaks and roasts 3–5 degrees <em>before</em> the target and rest them — carryover heat finishes the job. Colour and clear juices both mislead; the probe does not.</p>
+<p>Doneness is a <strong>culinary preference</strong>, and it is not the same thing as the USDA safety chart above. Rare and medium-rare steak sit <strong>below</strong> the USDA safe minimum for beef steaks of 145°F / 63°C plus a 3-minute rest, so the USDA does not describe them as safely cooked. The ranges below are culinary <strong>final temperatures after resting</strong> (ThermoWorks steak temperature guide).</p>
+<div class="table-wrap"><table class="temps">
+<tr><th>Doneness</th><th>Final temperature after rest</th><th>Against the USDA line</th></tr>
+<tr><td>Rare</td><td>120–130°F</td><td>Below the USDA minimum</td></tr>
+<tr><td>Medium-rare</td><td>130–135°F</td><td>Below the USDA minimum</td></tr>
+<tr><td>Medium</td><td>135–145°F</td><td>Below the USDA minimum except at the very top</td></tr>
+<tr><td>Medium-well</td><td>145–155°F</td><td>At or above it, with the 3-minute rest</td></tr>
+<tr><td>Well done</td><td>155°F and up</td><td>Above it</td></tr>
+<tr><td><strong>USDA safe minimum (whole cuts)</strong></td><td><strong>145°F + 3 min rest</strong></td><td>The safety line, not a doneness style</td></tr>
+</table></div>
+<p>Colour and clear juices both mislead; the probe does not. For the dedicated walk-through, see our <a href="/blog/steak-doneness-chart-rare-to-well-done/">steak doneness chart</a>.</p>
+""",
+    "steak-doneness-chart-rare-to-well-done": """
+<h2>The steak doneness chart</h2>
+<p>Probe the thickest part of the steak, keeping the tip in the centre and away from bone, fat or gristle. These are culinary <strong>final temperatures after resting</strong> for each style (ThermoWorks steak temperature guide) — a steak keeps cooking as it rests, so the reading off the heat is not the final one.</p>
+<div class="table-wrap"><table class="temps">
+<tr><th>Doneness</th><th>Final temperature after rest</th></tr>
+<tr><td>Rare</td><td>120–130°F</td></tr>
+<tr><td>Medium-rare</td><td>130–135°F</td></tr>
+<tr><td>Medium</td><td>135–145°F</td></tr>
+<tr><td>Medium-well</td><td>145–155°F</td></tr>
+<tr><td>Well done</td><td>155°F and up</td></tr>
+<tr><td><strong>USDA safe minimum (whole cuts)</strong></td><td><strong>145°F + 3 min rest</strong></td></tr>
+</table></div>
+<h2>Doneness is not the same as food safety</h2>
+<p>Here is the honest part most charts skip: the USDA safe minimum for beef steaks is <strong>145°F / 63°C, plus a rest of at least 3 minutes</strong>. Rare to medium sit below that minimum (medium only touches it at the very top of its range) — so those styles are a taste choice, not something the USDA calls safely cooked. Ground beef is different again: burgers and other ground beef go to <strong>160°F / 71°C</strong>, whatever doneness you prefer in a whole steak.</p>
+<p class="source-note">Doneness ranges: <a href="https://blog.thermoworks.com/steak-temps-getting-it-right/">ThermoWorks steak temperature guide</a>. Safety minimums: U.S. Department of Agriculture / FoodSafety.gov, <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-cooking-temperature">Safe Minimum Internal Temperature Chart for Cooking</a> (page updated 21 November 2024; checked December 2026). The full chart for chicken, pork, fish, ham and leftovers is in our <a href="/blog/meat-temperature-chart-safe-temps-for-beef-chicken-pork-and-more/">meat temperature chart</a>.</p>
 """,
     "collagen-mask-routine-for-glowing-skin": """
 <h2>The routine, step by step</h2>
@@ -560,6 +582,182 @@ table.temps tr:nth-child(even) td{background:#f3eee3}
 <div class="faq"><h3>Does a candle warmer lamp smell as strong as a burning candle?</h3><p>Yes — the bulb melts the whole top layer of wax, so the fragrance throw is at least as good as a flame, and it starts within minutes. What you do not get is the flicker; what you gain is no soot on the wall above the mantle.</p></div>
 """,
 }
+
+# Utility charts (2026-12-11): the full charts behind the utility reel/pin lane,
+# added INTO the existing posts those posts point to. Numbers are copied exactly
+# from UTILITY_LANE.md and its cited sources; no new posts, slugs or titles.
+# The two candle-warmer wax-melt charts from that lane are deliberately NOT here:
+# the lamp we list is for jar candles only (see PRODUCTS["lamp"]["limits"]), so
+# wax-cube timing on its posts would mislead buyers.
+def _chart(title, intro, headers, rows, note=""):
+    th = "".join(f"<th>{h}</th>" for h in headers)
+    trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    out = f'<h2>{title}</h2>\n<p>{intro}</p>\n<div class="table-wrap"><table class="temps"><tr>{th}</tr>{trs}</table></div>\n'
+    if note:
+        out += f'<p class="source-note">{note}</p>\n'
+    return out
+
+_USDA_TEMP = 'Source: U.S. Department of Agriculture / FoodSafety.gov, <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-cooking-temperature">Safe Minimum Internal Temperature Chart for Cooking</a> (updated 21 November 2024; checked December 2026).'
+_USDA_COLD = 'Sources: FoodSafety.gov, <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">Cold Food Storage Chart</a>, and USDA FSIS, <a href="https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely/">How do I handle leftovers safely?</a> (checked December 2026).'
+
+UTILITY_SECTIONS = {
+    "how-to-check-chicken-is-cooked-safely": _chart(
+        "Chicken temperature chart: one number for all poultry",
+        "Chicken is done at <strong>165°F (74°C)</strong> — every cut, every time. Probe the thickest part, away from bone; colour and clear juices are not reliable tests.",
+        ("Cut", "USDA safe minimum"),
+        [("Chicken breast", "165°F (74°C)"), ("Thighs, legs, wings", "165°F (74°C)"),
+         ("Whole chicken", "165°F (74°C)"), ("Ground chicken", "165°F (74°C)"),
+         ("Stuffing inside poultry", "165°F (74°C)")],
+        _USDA_TEMP),
+    "holiday-ham-cooking-temperatures": _chart(
+        "Pork and ham temperature chart",
+        "Pork chops and roasts are done at <strong>145°F plus a 3-minute rest</strong> — and at 145°F pork can still look slightly pink. Trust the thermometer, not the colour.",
+        ("Pork", "USDA safe minimum"),
+        [("Steaks, roasts, chops", "145°F (63°C), rest 3 minutes"),
+         ("Ground pork + sausage", "160°F (71°C)"),
+         ("Raw ham", "145°F (63°C), rest 3 minutes"),
+         ("Precooked ham, reheat", "165°F (74°C); 140°F (60°C) if packaged in a USDA-inspected plant")],
+        _USDA_TEMP),
+    "never-serve-dry-turkey-again": _chart(
+        "Turkey temperature chart: check three spots",
+        "A whole turkey is done at <strong>165°F (74°C)</strong> — but one reading is not enough, because a big bird cooks unevenly. Check all three spots below.",
+        ("Check", "Number / place"),
+        [("Whole turkey", "165°F (74°C)"), ("Spot 1", "Innermost part of the thigh"),
+         ("Spot 2", "Innermost part of the wing"), ("Spot 3", "Thickest part of the breast"),
+         ("Stuffing inside the bird", "165°F (74°C) too")],
+        _USDA_TEMP + " Probe placement: USDA FSIS food-thermometer guidance."),
+    "how-to-tell-when-steak-is-done": _chart(
+        "Resting and carryover: steak keeps cooking as it rests",
+        "The centre of a steak keeps rising after it leaves the heat. How much depends on thickness and how hot you cooked it — which is why culinary charts quote final temperatures after resting. The safety rule is separate: for the USDA minimum, whole cuts should reach <strong>145°F and then rest at least 3 minutes</strong>.",
+        ("Situation", "What happens"),
+        [("USDA whole cuts (145°F)", "Rest at least 3 minutes — part of the safety rule"),
+         ("Thinner steak, resting", "Centre rises about 3–5°F"),
+         ("Larger/thick steak, resting", "Centre can rise 10–15°F"),
+         ("Low-heat cooking", "Less carryover, about 2–5°F"),
+         ("Chef tip", "Pull ~5°F before your culinary target")],
+        'Carryover ranges: <a href="https://blog.thermoworks.com/steak-temps-getting-it-right/">ThermoWorks steak temperature guide</a> (culinary guidance, not a safety rule). ' + _USDA_TEMP),
+    "instant-read-thermometer-a-grill-essential": _chart(
+        "Where to put the probe",
+        "A thermometer only tells the truth about the spot it is in. The general rule: the thickest part, away from bone, fat or gristle.",
+        ("Food", "Where the probe goes"),
+        [("General rule", "Thickest part, away from bone, fat or gristle"),
+         ("Thin foods (burgers, chops)", "In through the side to the centre"),
+         ("Whole poultry", "Innermost thigh + innermost wing + thickest breast"),
+         ("Roasts/steaks", "Centre of the thickest part"),
+         ("Reading", "Wait for it to settle before you decide")],
+        "Source: USDA FSIS food-thermometer placement guidance (checked December 2026)."),
+    "kitchen-gadgets-every-home-cook-needs": _chart(
+        "Reheating leftovers: the temperatures to save",
+        "Reheat leftovers to <strong>165°F (74°C)</strong> all the way through — whatever temperature they were originally cooked to.",
+        ("Item", "Number"),
+        [("Leftovers, any type", "Reheat to 165°F (74°C)"), ("Casseroles", "165°F (74°C)"),
+         ("Egg dishes (frittata, quiche)", "160°F (71°C)"), ("Fridge", "40°F or below"),
+         ("Leftovers keep", "3 to 4 days")],
+        _USDA_TEMP + ' Storage: USDA FSIS, <a href="https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely/">How do I handle leftovers safely?</a>'),
+    "heated-blanket-gift-idea-for-cold-sleepers": _chart(
+        "Heated blanket settings: high to preheat, low to sleep",
+        "A handy rule of thumb from manufacturer guidance — settings vary by model and makers do not publish a universal temperature per setting, so <strong>your blanket's own manual wins</strong>. The dial below is one maker's 1–9 example, not a promise about every blanket.",
+        ("Setting (example 1–9 dial)", "Maker guidance"),
+        [("1–3 Low", "Gentle heat for all-night use"), ("4–6 Medium", "Medium heat"),
+         ("7–9 High", "Preheating only"),
+         ("High settings", "Do not sleep on them more than 30 minutes"),
+         ("Auto-off (example)", "Sunbeam blankets/pads 10 hours; throws 3 hours")],
+        "Source: Sunbeam electric blanket user guide and manufacturer cautions (checked December 2026). Guidance, not a safety certification — check your manual."),
+    "stay-warm-all-winter-electric-heated-throw": _chart(
+        "Heated blanket safety: lay it flat, never fold it",
+        "The safety basics that matter more than any setting — from CPSC/UL guidance and maker warnings. Your blanket's manual is still the final word.",
+        ("Rule", "Why / detail"),
+        [("Lay flat, untucked", "Folded/bunched blankets may overheat"),
+         ("Nothing on top in use", "No other blankets, comforters or sleeping pets (CPSC)"),
+         ("Not for infants/children", "Also not for anyone incapacitated or insensitive to heat"),
+         ("Check each season", "Cracks, frayed or charred spots = discard"),
+         ("Auto-shutoff", "Use it; turn off/unplug when not in use")],
+        "Source: CPSC/UL safety basics and manufacturer warnings (checked December 2026)."),
+    "how-to-use-an-overnight-collagen-mask": _chart(
+        "How long to leave the collagen mask on",
+        "The brand's own directions: <strong>3–4 hours in the daytime, or overnight</strong>. The gel turning transparent is the signal it has done its work.",
+        ("Use", "Brand directions"),
+        [("Overnight", "Last step of routine, remove next morning"),
+         ("Daytime", "3–4 hours, or until it becomes transparent"),
+         ("Before", "Cleanse, then toner or serum"),
+         ("Pro tip", "Eye/mouth pieces on nose sides, under eyes or neck"),
+         ("After", "Pat in remaining essence, no rinse needed")],
+        'Source: <a href="https://biodance.com/pages/biodance-collagen-mask-faq">BIODANCE official product page and FAQ</a> (checked December 2026). Cosmetic directions, not medical advice.'),
+    "collagen-mask-routine-for-glowing-skin": _chart(
+        "How often? A few nights a week, not every night",
+        "The official directions give a wear time, not a strict weekly prescription — so here is the honest version, without invented percentages or medical claims.",
+        ("Question", "Honest answer"),
+        [("Wear time (official)", "3–4 hours daytime or overnight"),
+         ("Signal it's done", "Gel turns transparent"),
+         ("Frequency", "A few times a week is common brand/retailer guidance — not a medical rule"),
+         ("Sensitive skin", "Patch-test first; skip broken/irritated skin"),
+         ("Morning after", "Moisturiser + sunscreen as usual")],
+        'Source: <a href="https://biodance.com/pages/biodance-collagen-mask-faq">BIODANCE official FAQ</a> (checked December 2026).'),
+    "how-to-put-lights-on-a-christmas-tree": _chart(
+        "How many lights does a Christmas tree need?",
+        "The retailer rule of thumb is about <strong>100 mini lights per vertical foot</strong> of tree, or around 150 for a bright look. Fairy/micro strands are subtler than standard mini lights, so treat this as a starting point, not a guarantee — and test every strand before you hang it.",
+        ("Tree height", "Standard (100/ft)", "Bright (150/ft)"),
+        [("4 ft", "400", "600"), ("5 ft", "500", "750"), ("6 ft", "600", "900"),
+         ("7.5 ft", "750", "1,125"), ("9 ft", "900", "1,350")],
+        "Source: retailer rule of thumb (~100 mini lights per vertical foot; Heal's, Bob Vila, Christmas Lights Etc.), checked December 2026. Guidance, not a safety rule."),
+    "christmas-tree-lights-ideas-that-sparkle": _chart(
+        "Pick your glow: lights per foot, by look",
+        "A handy rule of thumb for mini lights — fairy strands read softer, so lean to the higher end if you want the same brightness.",
+        ("Look", "Mini lights per foot"),
+        [("Soft and understated", "About 50–75"), ("Classic Christmas glow", "About 100"),
+         ("Rich and luminous", "About 150–200"), ("Before you hang", "Test every strand first")],
+        "Source: retailer intensity guidance (checked December 2026). Guidance, not a safety rule."),
+}
+for _slug, _html in UTILITY_SECTIONS.items():
+    CUSTOM_SECTIONS[_slug] = CUSTOM_SECTIONS.get(_slug, "") + _html
+
+# Chopper/kitchen charts live on /products/ — there is no chopper blog post, and
+# the website-first rule already sends chopper content to the products page.
+PRODUCTS_CHARTS = (
+    "<h2>Kitchen charts worth saving</h2>\n"
+    "<p>The storage and prep numbers behind our chopper guides, in one place.</p>\n"
+    + _chart(
+        "How long leftovers last in the fridge",
+        "Leftovers keep <strong>3 to 4 days</strong> in a fridge at 40°F (4°C) or below — and they need to get chilled promptly.",
+        ("Food", "Fridge"),
+        [("Cooked meat or poultry leftovers", "3 to 4 days"),
+         ("Soups and stews (veg or meat)", "3 to 4 days"),
+         ("Egg/chicken/ham/tuna/macaroni salads", "3 to 4 days"),
+         ("Hard-cooked eggs", "1 week"),
+         ("Get food chilled", "Within 2 hours (1 hour if above 90°F)")],
+        _USDA_COLD)
+    + _chart(
+        "Chopped vegetables: chop once, chill fast",
+        "The honest version: the official chart has no single \"cut veg\" day count, so we do not print one as a USDA rule.",
+        ("Step", "Guidance"),
+        [("Fridge temperature", "40°F (4°C) or below"),
+         ("Cut produce", "Refrigerate promptly, sealed container; use within a few days"),
+         ("Cooked veg in soups/stews", "3 to 4 days"),
+         ("Salads (egg/chicken/tuna…)", "3 to 4 days"),
+         ("Sitting out", "Chill within 2 hours (1 hour above 90°F)")],
+        _USDA_COLD)
+    + _chart(
+        "Dice sizes: what medium dice really means",
+        "The culinary standard cuts — <strong>medium dice is 1/2 inch cubes</strong>. Even pieces are the point: they cook at the same speed.",
+        ("Cut", "Size", "Good for"),
+        [("Brunoise", "1/8 × 1/8 inch", "Garnish, fine sauces"),
+         ("Small dice", "1/4 × 1/4 inch", "Sauces, salsas"),
+         ("Medium dice", "1/2 × 1/2 inch", "Soups, stews, stir-fries"),
+         ("Large dice", "3/4 × 3/4 inch", "Roasting, chunky stews")],
+        'Source: <a href="https://www.webstaurantstore.com/article/796/types-of-knife-cuts.html">WebstaurantStore, Types of Knife Cuts</a> (checked December 2026).')
+    + _chart(
+        "How to store onions",
+        "Whole onions want cool, dry and airy — about a month in the pantry. Cut onion is a fridge job, sealed, for several days; there is no fixed government day count for it.",
+        ("Onion", "Keeps"),
+        [("Whole dry, pantry (cool, dry, airy)", "About 1 month"),
+         ("Whole dry, fridge", "About 2 months"),
+         ("Cut/chopped raw", "Sealed in fridge, several days"),
+         ("Chopped, freezer", "10–12 months"),
+         ("Green onions, fridge", "About 1 week"),
+         ("Cooked onion leftovers", "3–4 days")],
+        "Sources: USDA FoodKeeper onion times and National Onion Association cut-onion guidance (checked December 2026).")
+)
+
 
 def section_html(kind, prod):
     title = SECTION_TITLES[kind].format(short=prod["short"].lower())
@@ -746,6 +944,7 @@ def build():
 <h1>The finds our guides keep coming back to</h1>
 <p class="lede">Six products, one standard: we would gift every one of these ourselves. Each links straight to Amazon — prices there are the live ones.</p>
 {rows}
+{PRODUCTS_CHARTS}
 </article>""" + FOOT)
     urls.append("/products/")
     # ---- about / disclosure / privacy
