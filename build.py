@@ -379,7 +379,12 @@ table.temps tr:nth-child(even) td{background:var(--soft)}
 """
 
 def head(title, desc, path, extra="", ogimg=None):
-    ga = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");</script>'
+    # GA4 + explicit amazon_click event: GA's automatic outbound-click event
+    # does not say WHICH product was clicked. Map each SiteStripe short link
+    # to its product key so the funnel (session -> Amazon click) is readable
+    # per product and per landing page.
+    ga = f'''<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");
+document.addEventListener("click",function(e){{var a=e.target.closest?e.target.closest("a[href]"):null;if(!a||a.href.indexOf("link.amazon/")===-1)return;var products={{"B069CSpVFU":"blanket","B09nPdyVm":"mask","B0flxAzBs":"thermo","B0hbdqlz5":"fairy","B05Fm6zjo":"lamp","B0ih0f76O":"chopper"}};var code=a.href.split("link.amazon/")[1].split(/[?#]/)[0];gtag("event","amazon_click",{{product:products[code]||"unknown",link_code:code,link_url:a.href,page_path:location.pathname,transport_type:"beacon"}});}});</script>'''
     og = f"{SITE}/img/{ogimg}.jpg" if ogimg else f"{SITE}/img/blanket-1.jpg"
     return f"""<!DOCTYPE html>
 <html lang="en">
