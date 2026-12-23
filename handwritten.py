@@ -66,4 +66,66 @@ HANDWRITTEN = {
              "No. They are manual dicing tools for onions, peppers, cucumbers and similar produce. Hard, large vegetables need cutting down first, and jobs like dough, purées or large-volume shredding still belong to a processor or a knife."),
         ],
     },
+    "biodance-vs-medicube-collagen-mask": {
+        "title": "Biodance vs Medicube Collagen Mask: Sheet or Peel-Off?",
+        "product": "mask",
+        "cat": "gifts-for-her",
+        "angle": "care",
+        "date": "2026-12-23",
+        "date_human": "23 December 2026",
+        "read_mins": 6,
+        "meta": "Biodance vs Medicube collagen mask compared: hydrogel sheet vs peel-off wrapping gel, ingredients, wear time and routine order. Which overnight mask fits your skin and schedule?",
+        "lede": "Short answer: these are two different formats wearing similar names. The <strong>BIODANCE Bio-Collagen Real Deep Mask</strong> is a pre-cut hydrogel sheet you lay on after toner and leave for 3–4 hours or overnight, until it turns transparent. The <strong>Medicube Collagen Night Wrapping Mask</strong> is a 75&nbsp;ml gel you spread over your finished routine, let dry for about 15 minutes, sleep in, and peel off in the morning. Choose Biodance for a self-contained hydration session with nothing to spread or peel; choose Medicube if you already love your evening routine and want a film over the top of it. Neither mask puts collagen into your skin in any lasting way — what both mainly deliver is a well-hydrated morning.",
+        "body": """
+<h2>Biodance vs Medicube at a glance</h2>
+<p>Details below come from the brands' product pages and published ingredient lists, cross-checked 23 December 2026. Formulas change and regional labels differ, so the box in your hand outranks this page.</p>
+<div class="table-wrap"><table class="temps">
+<tr><th>Compare</th><th>BIODANCE Bio-Collagen Real Deep Mask</th><th>Medicube Collagen Night Wrapping Mask</th></tr>
+<tr><td>Format</td><td>Single-use hydrogel sheet, sold in multi-packs (commonly 4)</td><td>Spread-on gel in a 75&nbsp;ml tube that dries to a peel-off film</td></tr>
+<tr><td>Where it sits in a routine</td><td>After cleansing and toner, on near-bare skin; skip thick creams and oils underneath</td><td>Last step, over serum and moisturiser</td></tr>
+<tr><td>Wear time</td><td>3–4 hours by day, or overnight; it turns transparent as the essence absorbs</td><td>About 15 minutes to dry, then overnight; peel or rinse in the morning</td></tr>
+<tr><td>Removal</td><td>Lift the sheet off and pat in what remains</td><td>Peel from the edges; rinse any residue with lukewarm water</td></tr>
+<tr><td>Shared ingredients</td><td colspan="2">Both list collagen extract, niacinamide and adenosine; neither list shows fragrance, alcohol or essential oils</td></tr>
+<tr><td>What else is in it</td><td>Galactomyces ferment filtrate, glycerin, hyaluronic acid forms, betaine and plant extracts in a gel of agar/algin-type gums</td><td>Polyvinyl alcohol (the film former), glycerin, ceramide NP, sodium hyaluronate, agave and chlorella extracts</td></tr>
+<tr><td>Cost pattern</td><td>Per-mask cost; a pack of four is four sessions</td><td>One tube, many sessions — cheaper per use if you finish it</td></tr>
+</table></div>
+<p class="source-note">Sources checked December 2026: <a href="https://biodance.com/pages/biodance-collagen-mask-faq">BIODANCE official FAQ</a>, brand ingredient listings summarised by <a href="https://seoulstart.com/guides/biodance-vs-medicube-collagen-mask">Seoulstart</a> and <a href="https://www.glowaine.com/blogs/blog/biodance-vs-medicube-collagen-mask">Glow Áine</a>. We have not tested either mask; this is a format and ingredient comparison, not a clinical claim.</p>
+
+<h2>The real difference: giver versus sealer</h2>
+<p>Think of Biodance as the giver. The hydrogel sheet arrives loaded with essence — each sheet carries about 34&nbsp;g of gel — and slowly hands that water and humectants to your skin over hours. The sheet turning clear is your timer: when it has gone transparent, the session is done. Because the gel needs contact, Biodance belongs close to bare skin, after toner or a light serum. A thick cream underneath works against it.</p>
+<p>Medicube is the sealer. Polyvinyl alcohol sits second on its ingredient list, and that is the point: the gel dries into a flexible film that wraps whatever you already applied. It adds some hydrators of its own — ceramide NP and sodium hyaluronate are genuinely useful barrier ingredients — but its main job is stopping your evening routine evaporating into the pillow. That is why it goes on last, and why it suits people whose routine already works and who just want to lock it in.</p>
+<p>That framing decides most purchases. If your skin feels tight and under-hydrated and you own little else, a Biodance sheet is a complete session in one packet. If your shelf already holds a serum and cream you trust, Medicube layers over them instead of replacing them for the night.</p>
+
+<h2>About the collagen on the label</h2>
+<p>Both ingredient lists name the ingredient simply as collagen extract, and published comparisons of the Korean product notices report small amounts — figures like 55,000&nbsp;ppb for Biodance and 0.1&nbsp;ppm for Medicube circulate, neither of which makes either mask a collagen treatment in any meaningful dose sense. More importantly, collagen is a large molecule that does not pass through intact skin to rebuild anything underneath. What these masks can honestly do is hydrate the surface, smooth how skin looks and feels for a day, and make makeup sit better the next morning. That is a real, visible effect — it is just a temporary one, best used before photos, parties and events rather than as a daily promise.</p>
+<p>The supporting ingredients are where the formulas genuinely differ. Biodance leans on galactomyces ferment and hyaluronic acid forms; Medicube leans on ceramide NP and sodium hyaluronate. If your skin barrier feels fragile in winter, the ceramide angle is the more relevant one. If you like fermented-ingredient skincare, Biodance is the closer match.</p>
+
+<h2>Practicalities: sleep, mess and sensitive skin</h2>
+<p>Side-sleepers should think about format. A hydrogel sheet can shift or fold against a pillow, which is why many people prefer Biodance as a 3–4 hour evening session before bed rather than a true overnight wear. Medicube's dried film stays where you spread it, but you must give it roughly 15 minutes to dry before your face meets the pillow, and keep it out of your hairline and eyebrows unless you enjoy peeling it out of them.</p>
+<p>For sensitive skin, patch-test either mask on the jawline first, and do not introduce a new mask on the same night as a retinoid or exfoliating acid — if your skin reacts, you will not know which product to blame. If either mask stings or leaves redness, remove it, rinse with lukewarm water and stop. This page is shopping guidance, not medical advice; persistent skin problems belong to a dermatologist.</p>
+<p>On cost, the tube wins per session and the sheet wins per experiment. A single Biodance pack lets you try the format four times with no commitment; a 75&nbsp;ml Medicube tube only pays off if peel-off films become a habit two or three nights a week.</p>
+
+<h2>Which one should you buy?</h2>
+<ul>
+<li><strong>Event tomorrow, minimal routine:</strong> Biodance — one sheet, 3–4 hours, visible morning glow.</li>
+<li><strong>Routine you already love, dry winter skin:</strong> Medicube — seal it in, ceramide included.</li>
+<li><strong>You hate peeling things off your face:</strong> Biodance lifts off in one piece with nothing to pick at.</li>
+<li><strong>You hate sheets sliding around:</strong> Medicube, once dry, goes nowhere.</li>
+<li><strong>Gifting:</strong> Biodance packs split neatly across stockings and gift bags; Medicube suits one recipient who already does skincare.</li>
+</ul>
+<p>New to the format? Start with <a href="/blog/what-is-a-hydrogel-face-mask/">what a hydrogel face mask actually is</a> and <a href="/blog/how-to-use-an-overnight-collagen-mask/">how to use an overnight collagen mask</a>, then see where the mask sits in our <a href="/products/">top picks</a>. For a full routine around it, our <a href="/blog/collagen-mask-routine-for-glowing-skin/">collagen mask routine</a> lays out the order of steps.</p>
+""",
+        "faqs": [
+            ("Is Biodance or Medicube better for dry skin?",
+             "For a single deep-hydration session, Biodance's essence-loaded hydrogel sheet is the more direct option. For ongoing dryness within an existing routine, Medicube's peel-off film over moisturiser, with ceramide NP and sodium hyaluronate, seals in what you already applied. Both effects are temporary surface hydration."),
+            ("Do collagen masks actually add collagen to skin?",
+             "No — collagen is a large molecule that does not pass through intact skin to rebuild collagen underneath. Biodance and Medicube masks mainly hydrate and smooth the surface, which is why skin looks plumper and glowier the next morning. Treat them as event prep, not a collagen treatment."),
+            ("Can you sleep in the Biodance mask?",
+             "Yes, the brand designs it for overnight wear, or 3–4 hours by day until it turns transparent. Side-sleepers may prefer the daytime session, since a hydrogel sheet can shift against a pillow."),
+            ("How do you remove the Medicube wrapping mask?",
+             "Let the gel dry for about 15 minutes before bed, sleep in the film, then peel it from the edges in the morning and rinse any residue with lukewarm water. Follow the instructions on your own box, as regional versions vary."),
+            ("Which mask is better as a gift?",
+             "Biodance multi-packs split easily across stockings and gift bags, and a single sheet still feels like a treat. Medicube's 75 ml tube suits one recipient who already has a skincare routine to seal in."),
+        ],
+    },
 }
