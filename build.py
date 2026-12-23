@@ -18,6 +18,10 @@ TAGLINE = "Gift ideas and home finds worth your money"
 GA_ID = "G-RKPVDND4EG"
 DATE = "2026-11-18"
 DATE_HUMAN = "18 November 2026"
+try:
+    from handwritten import HANDWRITTEN
+except ImportError:
+    HANDWRITTEN = {}
 
 PRODUCTS = {
     "blanket": {
@@ -227,6 +231,10 @@ if os.path.exists(_extra_path):
             if slugify(_e["title"]) not in {p["slug"] for p in POSTS}:
                 POSTS.append(dict(title=_e["title"], product=_e["product"], cat=_e["cat"],
                                   angle=_e["angle"], slug=slugify(_e["title"])))
+for _slug, _hw in HANDWRITTEN.items():
+    if _slug not in {p["slug"] for p in POSTS}:
+        POSTS.append(dict(title=_hw["title"], product=_hw["product"], cat=_hw["cat"],
+                          angle=_hw.get("angle","guide"), slug=_slug))
 _by_product = {}
 for _p in POSTS:
     _by_product.setdefault(_p["product"], []).append(_p)
@@ -243,6 +251,8 @@ def related(post, n=3):
     return same[:n]
 
 def meta_desc(post):
+    if post["slug"] in HANDWRITTEN and HANDWRITTEN[post["slug"]].get("meta"):
+        return HANDWRITTEN[post["slug"]]["meta"]
     prod = PRODUCTS[post["product"]]
     d = f"{post['title']} — {prod['blurb']} Who it's for, what to check before you buy, and how to gift it well."
     return d[:158].rsplit(" ", 1)[0] if len(d) > 158 else d
@@ -821,10 +831,17 @@ def post_body(post):
     start = sum(post["slug"].encode()) % len(pool)
     faqs = [pool[(start + i) % len(pool)] for i in range(min(4, len(pool)))]
     faq_html = "".join(f'<div class="faq"><h3>{q}</h3><p>{a}</p></div>' for q, a in faqs)
-    secs = "\n".join(section_html(k, prod) for k in ANGLE_SECTIONS[post["angle"]])
-    custom = CUSTOM_SECTIONS.get(post["slug"], "")
-    if custom:
-        secs = secs + "\n" + custom
+    hw = HANDWRITTEN.get(post["slug"])
+    if hw:
+        faqs = hw["faqs"]
+        faq_html = "".join(f'<div class="faq"><h3>{q}</h3><p>{a}</p></div>' for q, a in faqs)
+        secs = hw["body"]
+        lede = hw["lede"]
+    else:
+        secs = "\n".join(section_html(k, prod) for k in ANGLE_SECTIONS[post["angle"]])
+        custom = CUSTOM_SECTIONS.get(post["slug"], "")
+        if custom:
+            secs = secs + "\n" + custom
     rel = related(post)
     rel_html = "".join(f"""<div class="card"><a href="/blog/{r['slug']}/">
 <img src="/img/{r['hero']}.jpg" alt="{html.escape(r['title'])}" loading="lazy" width="640" height="512">
@@ -833,7 +850,7 @@ def post_body(post):
               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     art_ld = {"@context": "https://schema.org", "@type": "Article",
               "headline": post["title"], "description": meta_desc(post),
-              "image": f"{SITE}/img/{post['hero']}.jpg", "datePublished": DATE, "dateModified": DATE,
+              "image": f"{SITE}/img/{post['hero']}.jpg", "datePublished": (HANDWRITTEN.get(post["slug"],{}).get("date", DATE)), "dateModified": (HANDWRITTEN.get(post["slug"],{}).get("date", DATE)),
               "author": {"@type": "Organization", "name": "IndieLab"},
               "publisher": {"@type": "Organization", "name": "IndieLab"},
               "mainEntityOfPage": f"{SITE}/blog/{post['slug']}/"}
@@ -842,15 +859,20 @@ def post_body(post):
         {"@type": "ListItem", "position": 2, "name": cat_name, "item": f"{SITE}/category/{post['cat']}/"},
         {"@type": "ListItem", "position": 3, "name": post["title"]}]}
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (art_ld, faq_ld, crumb_ld))
+    why_html = "" if hw else (f"<h2>Why does the {prod['short'].lower()} make the list?</h2>\n<ul>{points}</ul>")
+    when_html = "" if hw else ("<h2>When should you order it?</h2>\n"
+        "<p>Order by mid-December to be safe — delivery windows stretch in the last two weeks, "
+        "and popular gift picks do sell out. Prices also move through the season, so the price on "
+        "the Amazon page today may not be the price tomorrow. Check the size, colour and pack "
+        "options before ordering; the most-gifted variant is not always the default one.</p>")
     body = f"""
 <p class="crumbs"><a href="/">Home</a> · <a href="/category/{post['cat']}/">{cat_name}</a> · {html.escape(prod['short'])}</p>
 <h1>{html.escape(post['title'])}</h1>
-<p class="meta">By the IndieLab editors · Updated {DATE_HUMAN} · 3 min read</p>
+<p class="meta">By the IndieLab editors · Updated {HANDWRITTEN.get(post["slug"],{}).get("date_human", DATE_HUMAN)} · {HANDWRITTEN.get(post["slug"],{}).get("read_mins", 3)} min read</p>
 <img class="hero" src="/img/{post['hero']}.jpg" alt="{html.escape(post['title'])} — {html.escape(prod['short'])}" width="1200" height="788">
 <div class="disc">This post contains affiliate links. If you buy through them, IndieLab may earn a commission at no extra cost to you. <a href="/affiliate-disclosure/">How this works</a></div>
 <p class="lede">{lede}</p>
-<h2>Why does the {prod['short'].lower()} make the list?</h2>
-<ul>{points}</ul>
+{why_html}
 {secs}
 <img class="mid" src="/img/{post['second']}.jpg" alt="{html.escape(prod['name'])} in a home setting" loading="lazy" width="1200" height="713">
 <div class="buybox">
@@ -861,8 +883,7 @@ def post_body(post):
 <a class="btn" href="{prod['link']}" rel="nofollow sponsored noopener" target="_blank">Check price on Amazon</a>
 <p style="font-size:13px;color:var(--muted);margin-top:10px">As an Amazon Associate, IndieLab earns from qualifying purchases.</p>
 </div></div>
-<h2>When should you order it?</h2>
-<p>Order by mid-December to be safe — delivery windows stretch in the last two weeks, and popular gift picks do sell out. Prices also move through the season, so the price on the Amazon page today may not be the price tomorrow. Check the size, colour and pack options before ordering; the most-gifted variant is not always the default one.</p>
+{when_html}
 <h2>Questions, answered</h2>
 {faq_html}
 <h2>Keep exploring</h2>
